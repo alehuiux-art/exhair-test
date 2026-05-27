@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Exhair Batumi — Мини-тест: подходит ли вам профессия мастера</title>
+<meta name="description" content="Мини-тест от Exhair Batumi: узнайте, насколько вам подходит профессия мастера по наращиванию волос." />
+<meta name="theme-color" content="#FDF2F8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --primary:#DB2777;
+    --primary-dark:#9D174D;
+    --secondary:#F472B6;
+    --bg:#FDF2F8;
+    --text:#831843;
+    --muted:#9F6B86;
+    --card:#FFFFFF;
+    --line:#FBCFE8;
+    --shadow:0 18px 50px -18px rgba(219,39,119,.45);
+    --shadow-sm:0 8px 24px -12px rgba(219,39,119,.35);
+    --radius:26px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+
+  body{
+    font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    background-image:
+      radial-gradient(120% 80% at 100% 0%, rgba(244,114,182,.35) 0%, rgba(244,114,182,0) 55%),
+      radial-gradient(120% 90% at 0% 100%, rgba(219,39,119,.22) 0%, rgba(219,39,119,0) 55%);
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+    line-height:1.5;
+  }
+
+  /* Decorative floating sparkles */
+  .sparkle{position:fixed;pointer-events:none;opacity:.5;color:var(--secondary);z-index:0;animation:float 9s ease-in-out infinite;}
+  .sparkle.s1{top:8%;left:8%;width:26px;animation-delay:0s;}
+  .sparkle.s2{top:16%;right:10%;width:18px;color:var(--primary);opacity:.35;animation-delay:1.5s;}
+  .sparkle.s3{bottom:12%;left:12%;width:20px;color:var(--primary);opacity:.3;animation-delay:3s;}
+  .sparkle.s4{bottom:20%;right:8%;width:30px;animation-delay:.8s;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(8deg)}}
+
+  .shell{position:relative;z-index:1;width:100%;max-width:480px;}
+
+  .brand{text-align:center;margin-bottom:18px;}
+  .brand .name{
+    font-family:'Great Vibes',cursive;
+    font-size:42px;
+    line-height:1;
+    color:var(--primary);
+    text-shadow:0 2px 14px rgba(219,39,119,.18);
+  }
+  .brand .sub{
+    margin-top:6px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,.7);
+    padding:26px 22px 24px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:5px;
+    background:linear-gradient(90deg,var(--secondary),var(--primary));
+  }
+
+  .screen{display:none;}
+  .screen.active{display:block;animation:enter .42s cubic-bezier(.22,.8,.3,1);}
+  @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+  .stepfade{animation:enter .34s cubic-bezier(.22,.8,.3,1);}
+
+  /* Intro */
+  .heart-badge{
+    width:64px;height:64px;border-radius:50%;
+    margin:6px auto 18px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#FCE7F3,#FBCFE8);
+    box-shadow:inset 0 0 0 1px rgba(219,39,119,.12);
+  }
+  .heart-badge svg{width:30px;height:30px;color:var(--primary);}
+  h1{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-weight:700;
+    font-size:30px;
+    line-height:1.18;
+    text-align:center;
+    color:var(--primary-dark);
+    margin-bottom:14px;
+    letter-spacing:.2px;
+  }
+  .intro-text{text-align:center;font-size:16px;color:var(--muted);margin-bottom:8px;}
+  .intro-text + .intro-text{margin-top:10px;}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;border:none;cursor:pointer;
+    font-family:inherit;font-weight:700;font-size:17px;
+    color:#fff;background:linear-gradient(135deg,var(--primary),#EC4899);
+    padding:16px 20px;border-radius:18px;min-height:54px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .18s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn:hover{filter:brightness(1.04);box-shadow:0 14px 32px -12px rgba(219,39,119,.55);}
+  .btn:active{transform:scale(.98);}
+  .btn:focus-visible{outline:3px solid var(--secondary);outline-offset:3px;}
+  .start-wrap{margin-top:26px;}
+  .start-note{text-align:center;font-size:13px;color:var(--muted);margin-top:14px;}
+
+  /* Progress */
+  .progress-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+  .back-btn{
+    flex:0 0 auto;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
+    background:#fff;color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:background .2s ease,opacity .2s ease,transform .15s ease;
+  }
+  .back-btn:hover{background:#FDF2F8;}
+  .back-btn:active{transform:scale(.94);}
+  .back-btn:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;}
+  .back-btn[disabled]{opacity:0;pointer-events:none;}
+  .back-btn svg{width:18px;height:18px;}
+  .progress-meta{flex:1;}
+  .progress-count{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;margin-bottom:7px;}
+  .progress-track{height:8px;border-radius:99px;background:#FCE7F3;overflow:hidden;}
+  .progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--secondary),var(--primary));transition:width .45s cubic-bezier(.22,.8,.3,1);}
+
+  .question{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-weight:600;font-size:25px;line-height:1.25;color:var(--primary-dark);
+    margin-bottom:6px;
+  }
+  .question-hint{font-size:14px;color:var(--muted);margin-bottom:18px;}
+  .question-hint:empty{display:none;margin:0;}
+  .answers{display:flex;flex-direction:column;gap:11px;margin-top:18px;}
+  .answer{
+    text-align:left;width:100%;cursor:pointer;font-family:inherit;
+    font-size:16px;font-weight:600;color:var(--text);
+    background:#fff;border:1.5px solid var(--line);border-radius:16px;
+    padding:15px 16px;min-height:54px;display:flex;align-items:center;gap:12px;
+    transition:border-color .2s ease,background .2s ease,transform .12s ease,box-shadow .2s ease;
+  }
+  .answer:hover{border-color:var(--secondary);background:#FFF5FA;}
+  .answer:active{transform:scale(.99);}
+  .answer:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;}
+  .answer .dot{
+    flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+    border:2px solid var(--line);transition:all .2s ease;position:relative;
+  }
+  .answer.selected{border-color:var(--primary);background:linear-gradient(135deg,#FFF0F7,#FDE7F1);box-shadow:var(--shadow-sm);}
+  .answer.selected .dot{border-color:var(--primary);background:var(--primary);}
+  .answer.selected .dot::after{
+    content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;border-radius:50%;background:#fff;
+  }
+
+  /* Result */
+  .result-emoji{font-size:46px;text-align:center;margin:2px 0 8px;}
+  .result-score{
+    text-align:center;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--primary);background:#FCE7F3;display:inline-block;
+    padding:6px 14px;border-radius:99px;margin:0 auto 16px;
+  }
+  .result-score-wrap{text-align:center;}
+  .result-title{
+    font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:26px;line-height:1.22;
+    text-align:center;color:var(--primary-dark);margin-bottom:14px;
+  }
+  .result-text{text-align:center;font-size:16px;color:var(--muted);margin-bottom:6px;}
+  .restart{
+    margin-top:24px;width:100%;cursor:pointer;font-family:inherit;font-weight:700;font-size:15px;
+    color:var(--primary);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;min-height:50px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:background .2s ease,transform .15s ease;
+  }
+  .restart:hover{background:#FFF5FA;}
+  .restart:active{transform:scale(.99);}
+  .restart:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;}
+  .restart svg{width:16px;height:16px;}
+
+  .footer{text-align:center;font-size:12px;color:var(--muted);margin-top:16px;opacity:.8;}
+
+  @media (max-width:360px){
+    h1{font-size:26px;}
+    .question{font-size:22px;}
+    .brand .name{font-size:34px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .progress-fill{transition:width .01ms!important;}
+  }
+</style>
+</head>
+<body>
+
+  <svg class="sparkle s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.5 6 5.5 11 12 12-6.5 1-11.5 6-12 12-.5-6-5.5-11-12-12C6.5 11 11.5 6 12 0z"/></svg>
+  <svg class="sparkle s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.5 6 5.5 11 12 12-6.5 1-11.5 6-12 12-.5-6-5.5-11-12-12C6.5 11 11.5 6 12 0z"/></svg>
+  <svg class="sparkle s3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.5 6 5.5 11 12 12-6.5 1-11.5 6-12 12-.5-6-5.5-11-12-12C6.5 11 11.5 6 12 0z"/></svg>
+  <svg class="sparkle s4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.5 6 5.5 11 12 12-6.5 1-11.5 6-12 12-.5-6-5.5-11-12-12C6.5 11 11.5 6 12 0z"/></svg>
+
+  <main class="shell">
+    <header class="brand">
+      <div class="name">Exhair Batumi</div>
+      <div class="sub">наращивание волос</div>
+    </header>
+
+    <!-- INTRO -->
+    <section class="card screen active" id="screen-intro" aria-labelledby="intro-title">
+      <div class="heart-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.3-9.3-8.1C.9 10.2 1.6 6.7 4.4 5.4c2-.9 4.2-.2 5.4 1.4l.2.3.2-.3c1.2-1.6 3.4-2.3 5.4-1.4 2.8 1.3 3.5 4.8 1.7 7.5C18.7 16.7 12 21 12 21z"/></svg>
+      </div>
+      <h1 id="intro-title">Подходит ли вам профессия мастера по наращиванию волос?</h1>
+      <p class="intro-text">Этот мини-тест поможет понять, насколько вам может подойти профессия мастера по наращиванию волос.</p>
+      <p class="intro-text">Здесь нет правильных или неправильных ответов — просто отвечайте честно 🤍</p>
+      <div class="start-wrap">
+        <button class="btn" id="start-btn">Начать тест</button>
+        <p class="start-note">10 коротких вопросов · около 1 минуты</p>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="card screen" id="screen-quiz" aria-labelledby="question-text">
+      <div class="progress-head">
+        <button class="back-btn" id="back-btn" aria-label="Предыдущий вопрос" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="progress-meta">
+          <div class="progress-count" id="progress-count">Вопрос 1 из 10</div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </div>
+      <div id="step">
+        <h2 class="question" id="question-text"></h2>
+        <p class="question-hint" id="question-hint"></p>
+        <div class="answers" id="answers" role="group" aria-label="Варианты ответа"></div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="card screen" id="screen-result" aria-labelledby="result-title" aria-live="polite">
+      <div class="result-emoji" id="result-emoji" aria-hidden="true">✨</div>
+      <div class="result-score-wrap"><span class="result-score" id="result-score"></span></div>
+      <h2 class="result-title" id="result-title"></h2>
+      <p class="result-text" id="result-text"></p>
+      <button class="restart" id="restart-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg>
+        Пройти ещё раз
+      </button>
+    </section>
+
+    <p class="footer">Exhair Batumi 🤍</p>
+  </main>
+
+<script>
+  const questions = [
+    { q:"Любишь ли ты работать с людьми?", hint:"", a:["Да, мне нравится общение","Иногда устаю, но в целом да","Я больше люблю работать одна"] },
+    { q:"Нравится ли тебе делать что-то руками?", hint:"", a:["Очень","Иногда","Не особо"] },
+    { q:"Замечаешь ли ты детали?", hint:"Ровные линии, аккуратность, эстетику", a:["Да, всегда","Иногда","Редко"] },
+    { q:"Как ты относишься к обучению новому?", hint:"", a:["Люблю учиться и развиваться","Если интересно — учусь","Мне сложно долго обучаться"] },
+    { q:"Что тебе ближе?", hint:"", a:["Творчество и красота","Стабильная обычная работа","Пока не знаю"] },
+    { q:"Представь: у девушки после твоей работы появляется уверенность в себе. Что ты чувствуешь?", hint:"", a:["Это очень вдохновляет","Это приятно","Я об этом не задумывалась"] },
+    { q:"Насколько тебе важна свобода в заработке и графике?", hint:"", a:["Очень важна","Хотелось бы","Мне это не принципиально"] },
+    { q:"Готова ли ты сначала набивать руку и практиковаться?", hint:"", a:["Да, понимаю, что без этого никак","Возможно","Не люблю долго практиковаться"] },
+    { q:"Нравится ли тебе сфера красоты?", hint:"", a:["Очень","Частично","Не особо"] },
+    { q:"Если бы у тебя получилось хорошо зарабатывать на любимом деле — тебе было бы интересно попробовать?", hint:"", a:["Да, конечно","Возможно","Не уверена"] },
+  ];
+
+  const results = [
+    { min:24, max:30, emoji:"✨",
+      title:"Вам очень подходит профессия мастера по наращиванию волос",
+      text:"У вас уже есть качества, которые помогают стать сильным мастером: желание развиваться, чувство эстетики и любовь к людям 🤍" },
+    { min:18, max:23, emoji:"✨",
+      title:"У вас есть хороший потенциал в этой профессии",
+      text:"Очень многое приходит именно во время обучения и практики — главное, желание попробовать." },
+    { min:10, max:17, emoji:"✨",
+      title:"Возможно, вы пока просто не раскрыли себя в этой сфере 🫶",
+      text:"Иногда одно обучение или правильное окружение могут полностью изменить взгляд на профессию." },
+  ];
+
+  const answers = new Array(questions.length).fill(null);
+  let current = 0;
+
+  const screens = {
+    intro: document.getElementById('screen-intro'),
+    quiz: document.getElementById('screen-quiz'),
+    result: document.getElementById('screen-result'),
+  };
+  const stepEl = document.getElementById('step');
+  const qText = document.getElementById('question-text');
+  const qHint = document.getElementById('question-hint');
+  const answersEl = document.getElementById('answers');
+  const countEl = document.getElementById('progress-count');
+  const fillEl = document.getElementById('progress-fill');
+  const backBtn = document.getElementById('back-btn');
+
+  function show(name){
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    screens[name].classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function renderQuestion(){
+    const item = questions[current];
+    qText.textContent = item.q;
+    qHint.textContent = item.hint || "";
+    countEl.textContent = `Вопрос ${current+1} из ${questions.length}`;
+    fillEl.style.width = ((current+1)/questions.length*100) + "%";
+    backBtn.disabled = current === 0;
+
+    answersEl.innerHTML = "";
+    item.a.forEach((label, idx) => {
+      const btn = document.createElement('button');
+      btn.type = "button";
+      btn.className = "answer" + (answers[current] === idx ? " selected" : "");
+      btn.innerHTML = `<span class="dot" aria-hidden="true"></span><span>${label}</span>`;
+      btn.addEventListener('click', () => choose(idx));
+      answersEl.appendChild(btn);
+    });
+
+    stepEl.classList.remove('stepfade');
+    void stepEl.offsetWidth; // restart animation
+    stepEl.classList.add('stepfade');
+  }
+
+  function choose(idx){
+    answers[current] = idx;
+    // visual select state
+    [...answersEl.children].forEach((c,i) => c.classList.toggle('selected', i===idx));
+    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 60 : 300;
+    setTimeout(() => {
+      if(current < questions.length - 1){
+        current++;
+        renderQuestion();
+      } else {
+        finish();
+      }
+    }, delay);
+  }
+
+  function finish(){
+    // index 0 -> 3 pts, 1 -> 2 pts, 2 -> 1 pt
+    const score = answers.reduce((sum, a) => sum + (3 - a), 0);
+    const res = results.find(r => score >= r.min && score <= r.max) || results[results.length-1];
+    document.getElementById('result-emoji').textContent = res.emoji;
+    document.getElementById('result-score').textContent = `Ваш результат: ${score} из 30`;
+    document.getElementById('result-title').textContent = res.title;
+    document.getElementById('result-text').textContent = res.text;
+    show('result');
+  }
+
+  document.getElementById('start-btn').addEventListener('click', () => {
+    current = 0;
+    renderQuestion();
+    show('quiz');
+  });
+
+  backBtn.addEventListener('click', () => {
+    if(current > 0){ current--; renderQuestion(); }
+  });
+
+  document.getElementById('restart-btn').addEventListener('click', () => {
+    answers.fill(null);
+    current = 0;
+    show('intro');
+  });
+</script>
+</body>
+</html>
